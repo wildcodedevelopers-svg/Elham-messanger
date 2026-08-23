@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elham Messenger</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0c1317; color: #e9edef; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    
+    #app { display: flex; width: 100vw; height: 100vh; background: #111b21; overflow: hidden; }
+    
+    /* Sidebar */
+    .sidebar { width: 30%; min-width: 280px; background: #111b21; border-right: 1px solid #222d34; display: flex; flex-direction: column; }
+    .header { height: 60px; background: #202c33; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-weight: bold; color: #00a884; }
+    .contacts { flex: 1; overflow-y: auto; }
+    .contact-card { display: flex; align-items: center; padding: 12px 16px; cursor: pointer; border-bottom: 1px solid #222d34; }
+    .contact-card:hover, .contact-card.active { background: #2a3942; }
+    .avatar { width: 40px; height: 40px; background: #6b7c85; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 12px; }
+    .contact-info { flex: 1; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #8696a0; display: inline-block; margin-left: 6px; }
+    .status-dot.online { background: #00a884; }
+
+    /* Chat Area */
+    .main-chat { flex: 1; display: flex; flex-direction: column; background: #0b141a; }
+    .chat-header { height: 60px; background: #202c33; display: flex; align-items: center; padding: 0 16px; border-left: 1px solid #222d34; }
+    .messages-container { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    
+    /* Message Bubbles */
+    .message { max-width: 65%; padding: 8px 12px; border-radius: 8px; font-size: 14px; position: relative; word-wrap: break-word; }
+    .message.sent { background: #005c4b; align-self: flex-end; border-top-right-radius: 0; }
+    .message.received { background: #202c33; align-self: flex-start; border-top-left-radius: 0; }
+    .meta { font-size: 10px; color: #8696a0; text-align: right; margin-top: 4px; display: flex; justify-content: flex-end; gap: 4px; }
+    .ticks { color: #8696a0; font-weight: bold; }
+    .ticks.read { color: #53bdeb; }
+
+    /* Input Bar */
+    .input-area { height: 62px; background: #202c33; display: flex; align-items: center; padding: 5px 16px; gap: 10px; }
+    .input-area input { flex: 1; height: 42px; background: #2a3942; border: none; outline: none; border-radius: 8px; padding: 0 14px; color: #e9edef; font-size: 15px; }
+    .send-btn { background: #00a884; border: none; color: #fff; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+    
+    #typing-indicator { font-size: 12px; color: #00a884; height: 16px; padding-left: 16px; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="sidebar">
+      <div class="header">Elham Messenger</div>
+      <div class="contacts" id="contact-list"></div>
+    </div>
+    <div class="main-chat">
+      <div class="chat-header">
+        <div class="avatar" id="active-avatar">?</div>
+        <div>
+          <div id="active-name" style="font-weight: 600;">Select a chat</div>
+          <div id="active-status" style="font-size: 12px; color: #8696a0;">Offline</div>
+        </div>
+      </div>
+      <div class="messages-container" id="messages"></div>
+      <div id="typing-indicator"></div>
+      <div class="input-area">
+        <input type="text" id="message-input" placeholder="Type a message..." disabled />
+        <button class="send-btn" id="send-btn" disabled>&#10148;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
